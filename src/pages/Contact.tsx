@@ -1,116 +1,261 @@
 import { useState } from "react";
 import { Phone, MessageCircle, Mail, MapPin } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { useToast } from "@/hooks/use-toast";
+import { supabase } from "@/lib/supabase";
+import { Clock } from "lucide-react";
 
 const ContactPage = () => {
-  const { toast } = useToast();
-  const [form, setForm] = useState({ name: "", phone: "", message: "" });
+  const [form, setForm] = useState({
+    name: "",
+    phone: "",
+    email: "",
+    subject: "",
+    message: "",
+  });
 
-  const handleSubmit = (e: React.FormEvent) => {
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    toast({ title: "Inquiry Sent!", description: "We'll get back to you shortly." });
-    setForm({ name: "", phone: "", message: "" });
+
+    // Save to DB
+    await supabase.from("contacts").insert([
+      {
+        name: form.name,
+        phone: form.phone,
+        email: form.email,
+        subject: form.subject,
+        message: form.message,
+      },
+    ]);
+
+    // WhatsApp message
+    const text = `Hi, I am ${form.name}
+  Phone: ${form.phone}
+  Email: ${form.email}
+  Subject: ${form.subject}
+  Message: ${form.message}`;
+
+    window.open(
+      `https://wa.me/918623900325?text=${encodeURIComponent(text)}`,
+      "_blank"
+    );
+
+    setForm({
+      name: "",
+      phone: "",
+      email: "",
+      subject: "",
+      message: "",
+    });
   };
 
   return (
-    <div className="py-12 md:py-20">
+    <div className="bg-gray-50 py-16 md:py-20">
       <div className="container">
-        <h1 className="font-display text-2xl font-bold text-foreground md:text-3xl">Contact Us</h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Get in touch for inquiries, pricing, or bulk orders.
-        </p>
 
-        <div className="mt-10 grid gap-10 md:grid-cols-2">
-          {/* Contact Info */}
-          <div className="space-y-6">
-            <div className="space-y-4">
-              <div className="flex items-start gap-3">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                  <Phone className="h-5 w-5" />
-                </div>
-                <div>
-                  <h3 className="text-sm font-semibold text-foreground">Phone</h3>
-                  <a href="tel:+919876543210" className="text-sm text-muted-foreground hover:text-primary transition-colors">+91 98765 43210</a>
-                </div>
-              </div>
+        {/* Header */}
+        <div className="max-w-xl">
+          <h1 className="text-3xl font-bold text-gray-900 md:text-4xl">
+            Contact Information
+          </h1>
+          <p className="mt-3 text-gray-500">
+            Reach out to us through any of the following channels.
+          </p>
+        </div>
 
-              <div className="flex items-start gap-3">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-success/10 text-success">
-                  <MessageCircle className="h-5 w-5" />
-                </div>
-                <div>
-                  <h3 className="text-sm font-semibold text-foreground">WhatsApp</h3>
-                  <a href="https://wa.me/919876543210" target="_blank" rel="noopener noreferrer" className="text-sm text-muted-foreground hover:text-success transition-colors">
-                    Chat with us on WhatsApp
-                  </a>
-                </div>
-              </div>
+        <div className="mt-12 grid gap-10 lg:grid-cols-2">
 
-              <div className="flex items-start gap-3">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-accent/10 text-accent">
-                  <Mail className="h-5 w-5" />
-                </div>
-                <div>
-                  <h3 className="text-sm font-semibold text-foreground">Email</h3>
-                  <span className="text-sm text-muted-foreground">info@pentorapaints.com</span>
-                </div>
-              </div>
+          {/* LEFT SIDE */}
+          <div className="space-y-5">
 
-              <div className="flex items-start gap-3">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-secondary text-secondary-foreground">
-                  <MapPin className="h-5 w-5" />
-                </div>
-                <div>
-                  <h3 className="text-sm font-semibold text-foreground">Address</h3>
-                  <span className="text-sm text-muted-foreground">123 Industrial Area, Mumbai, Maharashtra, India</span>
-                </div>
+            {/* Phone */}
+            <div className="flex items-center gap-4 bg-white p-5 rounded-xl shadow-sm border">
+              <Phone className="text-primary" />
+              <div>
+                <p className="text-xs text-gray-400">PHONE</p>
+                <p className="font-medium text-gray-900">+91 8623900325</p>
               </div>
             </div>
 
-            {/* Map placeholder */}
-            <div className="overflow-hidden rounded-lg border border-border bg-muted">
-              <div className="flex h-48 items-center justify-center text-sm text-muted-foreground">
-                <MapPin className="mr-2 h-5 w-5" /> Map will be displayed here
+            {/* Email */}
+            <div className="flex items-center gap-4 bg-white p-5 rounded-xl shadow-sm border">
+              <Mail className="text-blue-500" />
+              <div>
+                <p className="text-xs text-gray-400">EMAIL</p>
+                <p className="font-medium text-gray-900">
+                  customercare@pentorapaint.com
+                </p>
               </div>
             </div>
+
+            {/* Address */}
+            <div className="flex items-center gap-4 bg-white p-5 rounded-xl shadow-sm border">
+              <MapPin className="text-red-500" />
+              <div>
+                <p className="text-xs text-gray-400">ADDRESS</p>
+                <p className="font-medium text-gray-900">
+                  Shirol Janapur Road, Janapur, Udgir, Maharashtra
+                </p>
+              </div>
+            </div>
+
+            {/* Business Hours */}
+            <div className="flex items-center gap-4 bg-white p-5 rounded-xl shadow-sm border">
+              <Clock className="text-orange-500" />
+              <div>
+                <p className="text-xs text-gray-400">BUSINESS HOURS</p>
+                <p className="font-medium text-gray-900">
+                  Mon - Sat: 9:00 AM - 6:00 PM
+                </p>
+              </div>
+            </div>
+
+            {/* WhatsApp Highlight */}
+            <div className="flex items-center justify-between bg-green-50 border border-green-200 p-5 rounded-xl">
+              <div className="flex items-center gap-3">
+                <MessageCircle className="text-green-600" />
+                <div>
+                  <p className="font-semibold text-gray-900">Chat on WhatsApp</p>
+                  <p className="text-sm text-gray-500">
+                    Get quick response instantly
+                  </p>
+                </div>
+              </div>
+
+              <a
+                href="https://wa.me/918623900325"
+                target="_blank"
+                className="bg-green-500 text-white px-4 py-2 rounded-md text-sm hover:bg-green-600 transition"
+              >
+                Chat
+              </a>
+            </div>
+
+            {/* Map */}
+            <div className="overflow-hidden rounded-xl shadow-sm border">
+              <iframe
+                src="https://www.google.com/maps?q=Udgir Maharashtra&output=embed"
+                className="w-full h-56 border-0"
+                loading="lazy"
+              />
+            </div>
+
           </div>
 
-          {/* Form */}
-          <form onSubmit={handleSubmit} className="space-y-4 rounded-lg border border-border bg-card p-6 shadow-card">
-            <h2 className="font-display text-lg font-bold text-card-foreground">Send an Inquiry</h2>
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-foreground">Name</label>
-              <Input
-                placeholder="Your name"
-                value={form.name}
-                onChange={(e) => setForm({ ...form, name: e.target.value })}
-                required
+          {/* RIGHT SIDE - FORM */}
+          <form
+            onSubmit={handleSubmit}
+            className="bg-white p-6 rounded-xl shadow-sm border space-y-5"
+          >
+            <h2 className="text-lg font-semibold text-gray-900">
+              Send Us a Message
+            </h2>
+
+            {/* Name + Phone */}
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label className="text-sm font-medium">
+                  Full Name *
+                </label>
+                <input
+                  type="text"
+                  placeholder="Enter your full Name"
+                  required
+                  className="mt-1 w-full border rounded-lg px-4 py-2 focus:ring-2 focus:ring-primary outline-none"
+                  value={form.name}
+                  onChange={(e) =>{
+                    const value = e.target.value;
+
+                    // Allow only letters and space
+                    if (/^[A-Za-z ]*$/.test(value)) {
+                      setForm({ ...form, name: value });
+                    }
+                  }}
+                
+                />
+              </div>
+
+              <div>
+                <label className="text-sm font-medium">
+                  Phone *
+                </label>
+                <input
+                  type="tel"
+                  placeholder="Enter 10-digit mobile numer"
+                  required
+                  maxLength={10}
+                  pattern="{0-9}{10}"
+                  className="mt-1 w-full border rounded-lg px-4 py-2 focus:ring-2 focus:ring-primary outline-none"
+                  value={form.phone}
+                  onChange={(e) =>
+                    setForm({ ...form, phone: e.target.value.replace(/\D/g, "") })
+                  }
+                />
+              </div>
+            </div>
+
+            {/* Email */}
+            <div className="text-left">
+              <label className="text-sm font-medium">
+                Email
+              </label>
+              <input
+                type="email"
+                placeholder="Enter your email (optional)"
+                className="mt-1 w-full border rounded-lg px-4 py-2 focus:ring-2 focus:ring-primary outline-none"
+                value={form.email}
+                onChange={(e) =>
+                  setForm({ ...form, email: e.target.value })
+                }
               />
             </div>
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-foreground">Phone</label>
-              <Input
-                placeholder="Your phone number"
-                value={form.phone}
-                onChange={(e) => setForm({ ...form, phone: e.target.value })}
+
+            {/* Subject */}
+            <div className="text-left">
+              <label className="text-sm font-medium">
+                Subject *
+              </label>
+              <input
+                type="text"
+                placeholder="e.g. Product inquiry, bulk order"
                 required
+                className="mt-1 w-full border rounded-lg px-4 py-2 focus:ring-2 focus:ring-primary outline-none"
+                value={form.subject}
+                onChange={(e) =>
+                  setForm({ ...form, subject: e.target.value })
+                }
               />
             </div>
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-foreground">Message</label>
-              <Textarea
-                placeholder="Tell us about your requirements..."
-                rows={4}
+
+            {/* Message */}
+            <div className="text-left">
+              <label className="text-sm font-medium">
+                Message *
+              </label>
+              <textarea
+                placeholder="Tell us your requirement (product, quantity, location, etc.)"
+                required
+                className="mt-1 w-full border rounded-lg px-4 py-2 focus:ring-2 focus:ring-primary outline-none"
                 value={form.message}
-                onChange={(e) => setForm({ ...form, message: e.target.value })}
-                required
+                onChange={(e) =>
+                  setForm({ ...form, message: e.target.value })
+                }
               />
             </div>
-            <Button type="submit" className="w-full">Send Inquiry</Button>
+
+            {/* Button */}
+            <button
+              type="submit"
+              className="w-full bg-primary text-white py-3 rounded-lg font-semibold hover:bg-primary/90 transition"
+            >
+              Send via WhatsApp
+            </button>
+
+            {/* Helper text */}
+            <p className="text-xs text-gray-400 text-center">
+              Your message will be sent via WhatsApp
+            </p>
           </form>
+
         </div>
       </div>
     </div>

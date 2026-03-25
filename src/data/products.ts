@@ -1,4 +1,13 @@
-import { Product } from "@/components/ProductCard";
+export type Product = {
+  id: string;
+  name: string;
+  brand: string;
+  description: string;
+  benefits: string[];
+  packSize: string;
+  category: string;
+  image: string;
+};
 
 export const products: Product[] = [
   {

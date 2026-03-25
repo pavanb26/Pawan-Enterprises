@@ -15,86 +15,144 @@ const Header = () => {
   const location = useLocation();
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/80">
+    <header className="sticky top-0 z-50 border-b bg-white/90 backdrop-blur shadow-sm">
       <div className="container flex h-16 items-center justify-between">
+
+        {/* Logo */}
         <Link to="/" className="flex items-center gap-2">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary">
-            <span className="text-sm font-bold text-primary-foreground">PP</span>
+          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary shadow-sm">
+            <span className="text-sm font-bold text-white">PE</span>
           </div>
-          <span className="font-display text-lg font-bold text-foreground">
-            Pentora<span className="text-primary"> Paints</span>
+          <span className="font-display text-lg font-bold text-gray-900">
+            Pawan<span className="text-primary"> Enterprises</span>
           </span>
         </Link>
 
-        {/* Desktop nav */}
-        <nav className="hidden items-center gap-1 md:flex">
-          {navLinks.map((l) => (
-            <Link
-              key={l.path}
-              to={l.path}
-              className={`rounded-md px-3 py-2 text-sm font-medium transition-colors hover:bg-muted ${
-                location.pathname === l.path
-                  ? "text-primary"
-                  : "text-muted-foreground"
-              }`}
-            >
-              {l.label}
-            </Link>
-          ))}
-        </nav>
+        {/* Desktop Nav */}
+        <nav className="hidden items-center gap-4 md:flex">
+          {navLinks.map((l) => {
+            const isActive = location.pathname === l.path;
 
-        <div className="hidden items-center gap-2 md:flex">
-          <Button size="sm" variant="outline" asChild>
-            <a href="tel:+919876543210">
-              <Phone className="mr-1.5 h-4 w-4" /> Call Now
-            </a>
-          </Button>
-          <Button size="sm" asChild className="bg-success hover:bg-success/90 text-success-foreground">
-            <a href="https://wa.me/919876543210" target="_blank" rel="noopener noreferrer">
-              <MessageCircle className="mr-1.5 h-4 w-4" /> WhatsApp
-            </a>
-          </Button>
-        </div>
-
-        <button
-          className="inline-flex items-center justify-center rounded-md p-2 text-foreground md:hidden"
-          onClick={() => setMobileOpen(!mobileOpen)}
-        >
-          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
-      </div>
-
-      {/* Mobile nav */}
-      {mobileOpen && (
-        <div className="border-t border-border bg-card px-4 pb-4 md:hidden">
-          <nav className="flex flex-col gap-1 pt-2">
-            {navLinks.map((l) => (
+            return (
               <Link
                 key={l.path}
                 to={l.path}
-                onClick={() => setMobileOpen(false)}
-                className={`rounded-md px-3 py-2.5 text-sm font-medium transition-colors hover:bg-muted ${
-                  location.pathname === l.path
-                    ? "text-primary bg-muted"
-                    : "text-muted-foreground"
-                }`}
+                className="group relative text-sm font-medium"
               >
-                {l.label}
+                <span
+                  className={`transition-colors ${
+                    isActive
+                      ? "text-primary"
+                      : "text-gray-500 group-hover:text-gray-900"
+                  }`}
+                >
+                  {l.label}
+                </span>
+
+                {/* Underline */}
+                <span
+                  className={`absolute left-0 -bottom-1 h-[2px] bg-primary transition-all duration-300 ${
+                    isActive ? "w-full" : "w-0 group-hover:w-full"
+                  }`}
+                />
               </Link>
-            ))}
+            );
+          })}
+        </nav>
+
+        {/* Desktop Actions */}
+        <div className="hidden items-center gap-2 md:flex">
+
+          <Button size="sm" variant="outline" asChild>
+            <a href="tel:+918623900325">
+              <Phone className="mr-1.5 h-4 w-4" />
+              Call Now
+            </a>
+          </Button>
+
+          <Button
+            size="sm"
+            asChild
+            className="bg-green-500 hover:bg-green-600 text-white shadow-sm"
+          >
+            <a
+              href="https://wa.me/918623900325"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <MessageCircle className="mr-1.5 h-4 w-4" />
+              WhatsApp
+            </a>
+          </Button>
+
+        </div>
+
+        {/* Mobile Toggle */}
+        <button
+          className="md:hidden p-2"
+          onClick={() => setMobileOpen(!mobileOpen)}
+        >
+          {mobileOpen ? (
+            <X className="h-5 w-5" />
+          ) : (
+            <Menu className="h-5 w-5" />
+          )}
+        </button>
+
+      </div>
+
+      {/* Mobile Menu */}
+      {mobileOpen && (
+        <div className="md:hidden border-t bg-white px-4 pb-4 animate-in slide-in-from-top-2 duration-200">
+
+          <nav className="flex flex-col gap-2 pt-3">
+            {navLinks.map((l) => {
+              const isActive = location.pathname === l.path;
+
+              return (
+                <Link
+                  key={l.path}
+                  to={l.path}
+                  onClick={() => setMobileOpen(false)}
+                  className={`rounded-md px-3 py-2 text-sm font-medium ${
+                    isActive
+                      ? "bg-gray-100 text-primary"
+                      : "text-gray-600 hover:bg-gray-50"
+                  }`}
+                >
+                  {l.label}
+                </Link>
+              );
+            })}
           </nav>
-          <div className="mt-3 flex gap-2">
+
+          {/* Mobile Actions */}
+          <div className="mt-4 flex gap-2">
+
             <Button size="sm" variant="outline" className="flex-1" asChild>
-              <a href="tel:+919876543210">
-                <Phone className="mr-1.5 h-4 w-4" /> Call
+              <a href="tel:+918623900325">
+                <Phone className="mr-1.5 h-4 w-4" />
+                Call
               </a>
             </Button>
-            <Button size="sm" className="flex-1 bg-success hover:bg-success/90 text-success-foreground" asChild>
-              <a href="https://wa.me/919876543210" target="_blank" rel="noopener noreferrer">
-                <MessageCircle className="mr-1.5 h-4 w-4" /> WhatsApp
+
+            <Button
+              size="sm"
+              className="flex-1 bg-green-500 hover:bg-green-600 text-white"
+              asChild
+            >
+              <a
+                href="https://wa.me/918623900325"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <MessageCircle className="mr-1.5 h-4 w-4" />
+                WhatsApp
               </a>
             </Button>
+
           </div>
+
         </div>
       )}
     </header>

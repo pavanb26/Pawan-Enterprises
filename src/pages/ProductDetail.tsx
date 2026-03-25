@@ -1,81 +1,128 @@
 import { useParams, Link } from "react-router-dom";
 import { ArrowLeft, Phone, MessageCircle, Package, CheckCircle2 } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { products } from "@/data/products";
 
 const ProductDetail = () => {
-  const { id } = useParams<{ id: string }>();
+  const { id } = useParams();
   const product = products.find((p) => p.id === id);
 
   if (!product) {
     return (
       <div className="container py-20 text-center">
-        <h1 className="text-2xl font-bold text-foreground">Product not found</h1>
-        <Link to="/products" className="mt-4 inline-block text-primary hover:underline">← Back to Products</Link>
+        <h1 className="text-2xl font-bold">Product not found</h1>
+        <Link to="/products" className="text-primary mt-4 inline-block">
+          ← Back to Products
+        </Link>
       </div>
     );
   }
 
   return (
-    <div className="py-12 md:py-20">
+    <div className="bg-gray-50 py-16 md:py-20">
       <div className="container">
-        <Link to="/products" className="mb-6 inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground transition-colors">
-          <ArrowLeft className="h-4 w-4" /> Back to Products
+
+        {/* Back */}
+        <Link
+          to="/products"
+          className="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-gray-900 mb-8"
+        >
+          <ArrowLeft className="h-4 w-4" />
+          Back to Products
         </Link>
 
-        <div className="grid gap-8 md:grid-cols-2">
+        <div className="grid gap-10 lg:grid-cols-2">
+
           {/* Image */}
-          <div className="overflow-hidden rounded-lg bg-muted">
-            <img src={product.image} alt={product.name} className="h-full w-full object-cover" />
+          <div className="bg-white rounded-xl p-4 shadow-sm">
+            <img
+              src={product.image}
+              alt={product.name}
+              className="w-full h-[350px] object-cover rounded-lg"
+            />
           </div>
 
           {/* Details */}
           <div>
-            <span className="inline-block rounded-full bg-primary/10 px-3 py-1 text-xs font-medium text-primary">
+
+            {/* Brand */}
+            <span className="inline-block bg-primary/10 text-primary text-xs px-3 py-1 rounded-full font-medium">
               {product.brand}
             </span>
-            <h1 className="mt-3 font-display text-2xl font-bold text-foreground md:text-3xl">{product.name}</h1>
-            <p className="mt-3 text-muted-foreground">{product.description}</p>
 
-            <div className="mt-4 flex items-center gap-2 text-sm text-muted-foreground">
+            {/* Title */}
+            <h1 className="mt-3 text-3xl font-bold text-gray-900">
+              {product.name}
+            </h1>
+
+            {/* Description */}
+            <p className="mt-4 text-gray-600 leading-relaxed">
+              {product.description}
+            </p>
+
+            {/* Pack */}
+            <div className="mt-4 flex items-center gap-2 text-sm text-gray-600">
               <Package className="h-4 w-4" />
-              <span>Pack Size: <strong className="text-foreground">{product.packSize}</strong></span>
+              Pack Size: <span className="font-semibold">{product.packSize}</span>
             </div>
 
+            {/* Benefits */}
             <div className="mt-6">
-              <h3 className="text-sm font-semibold text-foreground">Use Cases</h3>
-              <p className="mt-1 text-sm text-muted-foreground">
-                Ideal for interior & exterior applications in residential, commercial, and industrial projects.
-              </p>
-            </div>
+              <h3 className="text-sm font-semibold text-gray-900 mb-2">
+                Key Benefits
+              </h3>
 
-            <div className="mt-6">
-              <h3 className="text-sm font-semibold text-foreground">Key Benefits</h3>
-              <ul className="mt-2 space-y-2">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 {product.benefits.map((b) => (
-                  <li key={b} className="flex items-center gap-2 text-sm text-muted-foreground">
-                    <CheckCircle2 className="h-4 w-4 shrink-0 text-success" />
+                  <div key={b} className="flex items-center gap-2 text-sm text-gray-600">
+                    <CheckCircle2 className="h-4 w-4 text-green-500" />
                     {b}
-                  </li>
+                  </div>
                 ))}
-              </ul>
+              </div>
             </div>
 
+            {/* CTA Buttons */}
             <div className="mt-8 flex flex-wrap gap-3">
-              <Button size="lg" variant="outline" asChild>
-                <a href="tel:+919876543210">
-                  <Phone className="mr-2 h-4 w-4" /> Call for Price
-                </a>
-              </Button>
-              <Button size="lg" className="bg-success hover:bg-success/90 text-success-foreground" asChild>
-                <a href="https://wa.me/919876543210" target="_blank" rel="noopener noreferrer">
-                  <MessageCircle className="mr-2 h-4 w-4" /> WhatsApp Inquiry
-                </a>
-              </Button>
+
+              <a
+                href={`https://wa.me/919876543210?text=Hi, I am interested in ${product.name}`}
+                target="_blank"
+                className="flex items-center gap-2 bg-green-500 text-white px-6 py-3 rounded-lg text-sm font-semibold hover:bg-green-600 transition shadow-md"
+              >
+                <MessageCircle className="h-4 w-4" />
+                WhatsApp Now
+              </a>
+
+              <a
+                href="tel:+919876543210"
+                className="flex items-center gap-2 border border-gray-300 px-6 py-3 rounded-lg text-sm font-semibold hover:bg-gray-100 transition"
+              >
+                <Phone className="h-4 w-4" />
+                Call Now
+              </a>
+
             </div>
+
           </div>
         </div>
       </div>
+
+      {/* Sticky Bottom CTA (Mobile) */}
+      <div className="fixed bottom-0 left-0 right-0 bg-white border-t p-3 flex gap-2 md:hidden">
+        <a
+          href={`https://wa.me/919876543210?text=Hi, I am interested in ${product.name}`}
+          className="flex-1 text-center bg-green-500 text-white py-2 rounded-md"
+        >
+          WhatsApp
+        </a>
+        <a
+          href="tel:+919876543210"
+          className="flex-1 text-center border py-2 rounded-md"
+        >
+          Call
+        </a>
+      </div>
+
     </div>
   );
 };
