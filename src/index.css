@@ -96,3 +96,8 @@
     background-clip: text;
   }
 }
+
+html, body {
+  margin: 0;
+  padding: 0;
+}

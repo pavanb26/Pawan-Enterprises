@@ -133,7 +133,7 @@ const ContactPage = () => {
             {/* Map */}
             <div className="overflow-hidden rounded-xl shadow-sm border">
               <iframe
-                src="https://www.google.com/maps?q=Udgir Maharashtra&output=embed"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4137.585163009822!2d77.19695519489974!3d18.37916135524361!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bce550007caae9d%3A0xd6093b54d2727bc9!2sSagar%20biradar%20farm%20house!5e0!3m2!1sen!2sin!4v1774439482306!5m2!1sen!2sin"
                 className="w-full h-56 border-0"
                 loading="lazy"
               />

@@ -21,7 +21,7 @@ const App = () => (
       <BrowserRouter>
         <div className="flex min-h-screen flex-col">
           <Header />
-          <main className="flex-1">
+          <main className="flex-1 pt-16">
             <Routes>
               <Route path="/" element={<Index />} />
               <Route path="/products" element={<Products />} />

@@ -1,12 +1,11 @@
 import { Link } from "react-router-dom";
 import { Phone, MessageCircle, Shield, IndianRupee, Truck, Headphones, Paintbrush, Droplets, Layers, Hammer } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import heroDesktop from "@/assets/hero.jpeg";
 import birlaLogo from "@/assets/brands/birla.png"
 import asianLogo from "@/assets/brands/asian-paint.png"
 import jointsealLogo from "@/assets/brands/jointseal.jfif";
 import pentoraLogo from "@/assets/brands/pentora-paint.jpeg";
-import heroMobile from "@/assets/hero-mobile.jpeg"
+import heroImage from "@/assets/hero-sec.jpeg"
 import '../App.css';
 
 
@@ -36,81 +35,56 @@ const HomePage = () => (
     {/* Hero */}
 
 
-    <section className="relative overflow-hidden bg-navy">
+    <section className="bg-gray-100">
 
-{/* Image */}
-<picture>
-  <source media="(max-width: 768px)" srcSet={heroMobile} />
-  <img
-    src={heroDesktop}
-    className="absolute inset-0 w-full h-full object-cover object-center"
-  />
-</picture>
+  <div className="container grid md:grid-cols-2 items-center min-h-[80vh] gap-10">
 
-{/* Overlay */}
-<div className="absolute inset-0 bg-gradient-to-r md:from-black/60 md:via-black/40 md:to-transparent
-                                    from-black/70 via-black/40 to-black/80" />
+    {/* LEFT TEXT */}
+    <div className="text-center md:text-left">
 
-{/* Content */}
-<div className="relative container min-h-[80vh] flex flex-col md:flex-row md:items-center">
+      <h1 className="text-3xl font-bold md:text-5xl leading-tight">
+        Premium Construction Materials for 
+        <span className="text-blue-600"> Strength</span> & 
+        <span className="text-red-500"> Durability</span>
+      </h1>
 
-  {/* LEFT TEXT (DESKTOP) / TOP TEXT (MOBILE) */}
-  <div className="w-full md:w-1/2 text-white text-center md:text-left pt-16 md:pt-0">
+      <p className="mt-4 text-gray-600 max-w-md">
+        High-performance paints, tile adhesives, waterproofing solutions and more — trusted by professionals.
+      </p>
 
-    <h1 className="text-2xl font-bold md:text-5xl">
-      All Construction & Tile Solutions in One Place
-    </h1>
+      <div className="mt-6 flex flex-col sm:flex-row gap-3">
 
-    <p className="mt-3 text-sm text-white/80 md:text-base">
-      Premium paints, wall putty, tile adhesives, waterproofing chemicals and more — from brands you trust.
-    </p>
+  {/* Primary CTA */}
+  <a
+    href="/products"
+    className="bg-blue-600 text-white px-6 py-3 rounded-lg text-center font-medium hover:bg-blue-700 transition"
+  >
+    Our Products
+  </a>
 
-    {/* DESKTOP BUTTONS */}
-    <div className="hidden md:flex mt-6 gap-3">
-      <a
-        href="tel:+918623900325"
-        className="bg-blue-600 hover:bg-blue-700 px-5 py-3 rounded-lg text-sm font-medium text-white"
-      >
-        Call Now
-      </a>
+  {/* Secondary CTA */}
+  <a
+    href="/contact"
+    className="border border-gray-300 text-gray-800 px-6 py-3 rounded-lg text-center font-medium hover:bg-gray-100 transition"
+  >
+    Contact Us
+  </a>
 
-      <a
-        href="https://wa.me/918623900325"
-        target="_blank"
-        className="bg-green-500 hover:bg-green-600 px-5 py-3 rounded-lg text-sm font-medium text-white"
-      >
-        WhatsApp
-      </a>
+</div>
+
+    </div>
+
+    {/* RIGHT IMAGE */}
+    <div className="relative">
+
+      <img
+        src={heroImage}
+        className="w-full h-[350px] md:h-[500px] object-cover object-right rounded-xl"
+      />
+
     </div>
 
   </div>
-
-  {/* EMPTY RIGHT SPACE (DESKTOP ONLY) */}
-  <div className="hidden md:block md:w-1/2" />
-
-</div>
-
-{/* MOBILE BUTTONS (BOTTOM) */}
-<div className="md:hidden absolute bottom-6 left-0 w-full px-4">
-  <div className="flex flex-col gap-3">
-
-    <a
-      href="tel:+918623900325"
-      className="w-full text-center bg-blue-600 hover:bg-blue-700 py-3 rounded-lg text-white font-medium"
-    >
-      Call Now
-    </a>
-
-    <a
-      href="https://wa.me/918623900325"
-      target="_blank"
-      className="w-full text-center bg-green-500 hover:bg-green-600 py-3 rounded-lg text-white font-medium"
-    >
-      WhatsApp
-    </a>
-
-  </div>
-</div>
 
 </section>
 

@@ -5,7 +5,7 @@ const AboutPage = () => (
     <div className="container max-w-3xl">
       <h1 className="font-display text-2xl font-bold text-foreground md:text-3xl">About Us</h1>
       <p className="mt-4 text-muted-foreground leading-relaxed">
-        At <strong className="text-foreground">Pawan Enterprises</strong>, we are a trusted supplier of high-quality construction materials, paints, and tile solutions. With years of experience in the industry, we partner with leading brands like <strong className="text-foreground">Birla White</strong>, <strong className="text-foreground">Asian Paints</strong>, and <strong className="text-foreground">JointSeal</strong> to deliver products that professionals and homeowners rely on.
+        At <strong className="text-foreground">Pawan Enterprises</strong>, we are a trusted supplier of high-quality construction materials, paints, and tile solutions. With years of experience in the industry, we partner with leading brands like <strong className="text-foreground">Birla White</strong>, <strong className="text-foreground">Asian Paints</strong>, <strong className="text-foreground">Pentora Paints</strong> and <strong className="text-foreground">JointSeal</strong> to deliver products that professionals and homeowners rely on.
       </p>
       <p className="mt-4 text-muted-foreground leading-relaxed">
         Our mission is simple — provide the best construction and finishing materials at competitive prices with expert guidance. Whether you're building a new home, renovating, or working on a large-scale commercial project, we have everything you need under one roof.

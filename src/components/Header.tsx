@@ -15,7 +15,7 @@ const Header = () => {
   const location = useLocation();
 
   return (
-    <header className="sticky top-0 z-50 border-b bg-white/90 backdrop-blur shadow-sm">
+    <header className="fixed sticky top-0 z-50 border-b bg-white/90 backdrop-blur shadow-sm">
       <div className="container flex h-16 items-center justify-between">
 
         {/* Logo */}
