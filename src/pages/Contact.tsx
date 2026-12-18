@@ -1,261 +1,194 @@
-import { useState } from "react";
-import { Phone, MessageCircle, Mail, MapPin } from "lucide-react";
+import { useState, type ChangeEvent, type FormEvent } from "react";
+import { MessageCircle } from "lucide-react";
+import { site, telLink, whatsappLink } from "@/data/site";
+import { usePageTitle } from "@/hooks/use-page-title";
 import { supabase } from "@/lib/supabase";
-import { Clock } from "lucide-react";
+
+const emptyForm = { name: "", phone: "", email: "", subject: "", message: "" };
+
+const mapUrl =
+  "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4137.585163009822!2d77.19695519489974!3d18.37916135524361!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bce550007caae9d%3A0xd6093b54d2727bc9!2sSagar%20biradar%20farm%20house!5e0!3m2!1sen!2sin!4v1774439482306!5m2!1sen!2sin";
 
 const ContactPage = () => {
-  const [form, setForm] = useState({
-    name: "",
-    phone: "",
-    email: "",
-    subject: "",
-    message: "",
-  });
+  usePageTitle("Contact");
+  const [form, setForm] = useState(emptyForm);
+  const [sentLink, setSentLink] = useState("");
 
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-
-    // Save to DB
-    await supabase.from("contacts").insert([
-      {
-        name: form.name,
-        phone: form.phone,
-        email: form.email,
-        subject: form.subject,
-        message: form.message,
-      },
-    ]);
-
-    // WhatsApp message
-    const text = `Hi, I am ${form.name}
-  Phone: ${form.phone}
-  Email: ${form.email}
-  Subject: ${form.subject}
-  Message: ${form.message}`;
-
-    window.open(
-      `https://wa.me/918623900325?text=${encodeURIComponent(text)}`,
-      "_blank"
-    );
-
-    setForm({
-      name: "",
-      phone: "",
-      email: "",
-      subject: "",
-      message: "",
-    });
+  const update = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const { name, value } = e.target;
+    setForm((f) => ({ ...f, [name]: name === "phone" ? value.replace(/\D/g, "") : value }));
   };
 
+  const handleSubmit = (e: FormEvent) => {
+    e.preventDefault();
+
+    const text = [
+      `Hi, I am ${form.name}`,
+      `Phone: ${form.phone}`,
+      form.email && `Email: ${form.email}`,
+      `Subject: ${form.subject}`,
+      `Message: ${form.message}`,
+    ]
+      .filter(Boolean)
+      .join("\n");
+    const link = whatsappLink(text);
+
+    // Open WhatsApp first: after an await, browsers treat the new tab as a pop-up and block it.
+    window.open(link, "_blank", "noopener");
+    setSentLink(link);
+
+    supabase
+      ?.from("contacts")
+      .insert([form])
+      .then(({ error }) => {
+        if (error) console.error("Enquiry was not saved:", error.message);
+      });
+
+    setForm(emptyForm);
+  };
+
+  const details = [
+    { label: "Phone", value: site.phoneDisplay, href: telLink },
+    { label: "Second number", value: site.phone2Display, href: `tel:${site.phone2}` },
+    { label: "Email", value: site.email, href: `mailto:${site.email}` },
+    { label: "Address", value: site.address },
+    { label: "Open", value: site.hours },
+  ];
+
   return (
-    <div className="bg-gray-50 py-16 md:py-20">
-      <div className="container">
+    <div className="container py-12 md:py-16">
+      <h1>Contact us</h1>
 
-        {/* Header */}
-        <div className="max-w-xl">
-          <h1 className="text-3xl font-bold text-gray-900 md:text-4xl">
-            Contact Information
-          </h1>
-          <p className="mt-3 text-gray-500">
-            Reach out to us through any of the following channels.
+      <div className="mt-10 grid gap-12 lg:grid-cols-[3fr_2fr] lg:gap-16">
+        <form onSubmit={handleSubmit} className="panel space-y-5 rounded-3xl p-6 md:p-9">
+          <p className="text-lg text-muted-foreground">
+            Tell us the product, the quantity and where the site is. This opens WhatsApp with your
+            message filled in, ready to send.
           </p>
-        </div>
-
-        <div className="mt-12 grid gap-10 lg:grid-cols-2">
-
-          {/* LEFT SIDE */}
-          <div className="space-y-5">
-
-            {/* Phone */}
-            <div className="flex items-center gap-4 bg-white p-5 rounded-xl shadow-sm border">
-              <Phone className="text-primary" />
-              <div>
-                <p className="text-xs text-gray-400">PHONE</p>
-                <p className="font-medium text-gray-900">+91 8623900325</p>
-              </div>
-            </div>
-
-            {/* Email */}
-            <div className="flex items-center gap-4 bg-white p-5 rounded-xl shadow-sm border">
-              <Mail className="text-blue-500" />
-              <div>
-                <p className="text-xs text-gray-400">EMAIL</p>
-                <p className="font-medium text-gray-900">
-                  customercare@pentorapaint.com
-                </p>
-              </div>
-            </div>
-
-            {/* Address */}
-            <div className="flex items-center gap-4 bg-white p-5 rounded-xl shadow-sm border">
-              <MapPin className="text-red-500" />
-              <div>
-                <p className="text-xs text-gray-400">ADDRESS</p>
-                <p className="font-medium text-gray-900">
-                  Shirol Janapur Road, Janapur, Udgir, Maharashtra
-                </p>
-              </div>
-            </div>
-
-            {/* Business Hours */}
-            <div className="flex items-center gap-4 bg-white p-5 rounded-xl shadow-sm border">
-              <Clock className="text-orange-500" />
-              <div>
-                <p className="text-xs text-gray-400">BUSINESS HOURS</p>
-                <p className="font-medium text-gray-900">
-                  Mon - Sat: 9:00 AM - 6:00 PM
-                </p>
-              </div>
-            </div>
-
-            {/* WhatsApp Highlight */}
-            <div className="flex items-center justify-between bg-green-50 border border-green-200 p-5 rounded-xl">
-              <div className="flex items-center gap-3">
-                <MessageCircle className="text-green-600" />
-                <div>
-                  <p className="font-semibold text-gray-900">Chat on WhatsApp</p>
-                  <p className="text-sm text-gray-500">
-                    Get quick response instantly
-                  </p>
-                </div>
-              </div>
-
-              <a
-                href="https://wa.me/918623900325"
-                target="_blank"
-                className="bg-green-500 text-white px-4 py-2 rounded-md text-sm hover:bg-green-600 transition"
-              >
-                Chat
-              </a>
-            </div>
-
-            {/* Map */}
-            <div className="overflow-hidden rounded-xl shadow-sm border">
-              <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4137.585163009822!2d77.19695519489974!3d18.37916135524361!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bce550007caae9d%3A0xd6093b54d2727bc9!2sSagar%20biradar%20farm%20house!5e0!3m2!1sen!2sin!4v1774439482306!5m2!1sen!2sin"
-                className="w-full h-56 border-0"
-                loading="lazy"
+          <div className="grid gap-5 sm:grid-cols-2">
+            <div>
+              <label htmlFor="name" className="font-semibold">
+                Full name
+              </label>
+              <input
+                id="name"
+                name="name"
+                autoComplete="name"
+                required
+                className="field"
+                value={form.name}
+                onChange={update}
               />
             </div>
-
+            <div>
+              <label htmlFor="phone" className="font-semibold">
+                Mobile number
+              </label>
+              <input
+                id="phone"
+                name="phone"
+                type="tel"
+                inputMode="numeric"
+                autoComplete="tel-national"
+                required
+                maxLength={10}
+                pattern="[0-9]{10}"
+                title="Enter a 10-digit mobile number"
+                placeholder="10 digits"
+                className="field"
+                value={form.phone}
+                onChange={update}
+              />
+            </div>
           </div>
+          <div>
+            <label htmlFor="email" className="font-semibold">
+              Email <span className="font-normal text-muted-foreground">(optional)</span>
+            </label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              autoComplete="email"
+              className="field"
+              value={form.email}
+              onChange={update}
+            />
+          </div>
+          <div>
+            <label htmlFor="subject" className="font-semibold">
+              Subject
+            </label>
+            <input
+              id="subject"
+              name="subject"
+              required
+              placeholder="Bulk order, price, product question"
+              className="field"
+              value={form.subject}
+              onChange={update}
+            />
+          </div>
+          <div>
+            <label htmlFor="message" className="font-semibold">
+              Message
+            </label>
+            <textarea
+              id="message"
+              name="message"
+              required
+              rows={5}
+              placeholder="20 bags of wall putty, delivered to Udgir"
+              className="field"
+              value={form.message}
+              onChange={update}
+            />
+          </div>
+          <button type="submit" className="btn btn-primary w-full sm:w-auto">
+            <MessageCircle className="h-5 w-5" aria-hidden="true" />
+            Continue in WhatsApp
+          </button>
+          <p role="status">
+            {sentLink && (
+              <span className="block rounded-xl border border-primary bg-background p-4">
+                Your message is ready in WhatsApp. Press send there to finish. If WhatsApp didn't
+                open,{" "}
+                <a href={sentLink} target="_blank" rel="noopener noreferrer" className="font-semibold underline underline-offset-4">
+                  open it here
+                </a>
+                .
+              </span>
+            )}
+          </p>
+        </form>
 
-          {/* RIGHT SIDE - FORM */}
-          <form
-            onSubmit={handleSubmit}
-            className="bg-white p-6 rounded-xl shadow-sm border space-y-5"
-          >
-            <h2 className="text-lg font-semibold text-gray-900">
-              Send Us a Message
-            </h2>
-
-            {/* Name + Phone */}
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div>
-                <label className="text-sm font-medium">
-                  Full Name *
-                </label>
-                <input
-                  type="text"
-                  placeholder="Enter your full Name"
-                  required
-                  className="mt-1 w-full border rounded-lg px-4 py-2 focus:ring-2 focus:ring-primary outline-none"
-                  value={form.name}
-                  onChange={(e) =>{
-                    const value = e.target.value;
-
-                    // Allow only letters and space
-                    if (/^[A-Za-z ]*$/.test(value)) {
-                      setForm({ ...form, name: value });
-                    }
-                  }}
-                
-                />
+        <div>
+          <dl className="border-t">
+            {details.map((d) => (
+              <div key={d.label} className="border-b py-4">
+                <dt className="text-muted-foreground">{d.label}</dt>
+                <dd className="font-semibold leading-snug">
+                  {d.href ? (
+                    <a
+                      href={d.href}
+                      className="break-words underline-offset-4 hover:text-primary hover:underline"
+                    >
+                      {d.value}
+                    </a>
+                  ) : (
+                    d.value
+                  )}
+                </dd>
               </div>
-
-              <div>
-                <label className="text-sm font-medium">
-                  Phone *
-                </label>
-                <input
-                  type="tel"
-                  placeholder="Enter 10-digit mobile numer"
-                  required
-                  maxLength={10}
-                  pattern="{0-9}{10}"
-                  className="mt-1 w-full border rounded-lg px-4 py-2 focus:ring-2 focus:ring-primary outline-none"
-                  value={form.phone}
-                  onChange={(e) =>
-                    setForm({ ...form, phone: e.target.value.replace(/\D/g, "") })
-                  }
-                />
-              </div>
-            </div>
-
-            {/* Email */}
-            <div className="text-left">
-              <label className="text-sm font-medium">
-                Email
-              </label>
-              <input
-                type="email"
-                placeholder="Enter your email (optional)"
-                className="mt-1 w-full border rounded-lg px-4 py-2 focus:ring-2 focus:ring-primary outline-none"
-                value={form.email}
-                onChange={(e) =>
-                  setForm({ ...form, email: e.target.value })
-                }
-              />
-            </div>
-
-            {/* Subject */}
-            <div className="text-left">
-              <label className="text-sm font-medium">
-                Subject *
-              </label>
-              <input
-                type="text"
-                placeholder="e.g. Product inquiry, bulk order"
-                required
-                className="mt-1 w-full border rounded-lg px-4 py-2 focus:ring-2 focus:ring-primary outline-none"
-                value={form.subject}
-                onChange={(e) =>
-                  setForm({ ...form, subject: e.target.value })
-                }
-              />
-            </div>
-
-            {/* Message */}
-            <div className="text-left">
-              <label className="text-sm font-medium">
-                Message *
-              </label>
-              <textarea
-                placeholder="Tell us your requirement (product, quantity, location, etc.)"
-                required
-                className="mt-1 w-full border rounded-lg px-4 py-2 focus:ring-2 focus:ring-primary outline-none"
-                value={form.message}
-                onChange={(e) =>
-                  setForm({ ...form, message: e.target.value })
-                }
-              />
-            </div>
-
-            {/* Button */}
-            <button
-              type="submit"
-              className="w-full bg-primary text-white py-3 rounded-lg font-semibold hover:bg-primary/90 transition"
-            >
-              Send via WhatsApp
-            </button>
-
-            {/* Helper text */}
-            <p className="text-xs text-gray-400 text-center">
-              Your message will be sent via WhatsApp
-            </p>
-          </form>
-
+            ))}
+          </dl>
+          <iframe
+            src={mapUrl}
+            title="Map of our location near Udgir"
+            className="mt-6 h-72 w-full rounded-2xl border-0 bg-card"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+          />
         </div>
       </div>
     </div>

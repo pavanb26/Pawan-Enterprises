@@ -1,7 +1,9 @@
-import { useState } from "react";
-import { Link, useLocation } from "react-router-dom";
-import { Phone, MessageCircle, Menu, X } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { useEffect, useState } from "react";
+import { Link, NavLink, useLocation } from "react-router-dom";
+import { Menu, Phone, X } from "lucide-react";
+import Logo from "@/components/Logo";
+import WhatsAppButton from "@/components/WhatsAppButton";
+import { site, telLink } from "@/data/site";
 
 const navLinks = [
   { label: "Home", path: "/" },
@@ -11,149 +13,88 @@ const navLinks = [
 ];
 
 const Header = () => {
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const location = useLocation();
+  const [open, setOpen] = useState(false);
+  const { pathname } = useLocation();
+
+  useEffect(() => setOpen(false), [pathname]);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
 
   return (
-    <header className="fixed sticky top-0 z-50 border-b bg-white/90 backdrop-blur shadow-sm">
-      <div className="container flex h-16 items-center justify-between">
-
-        {/* Logo */}
-        <Link to="/" className="flex items-center gap-2">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary shadow-sm">
-            <span className="text-sm font-bold text-white">PE</span>
-          </div>
-          <span className="font-display text-lg font-bold text-gray-900">
-            Pawan<span className="text-primary"> Enterprises</span>
-          </span>
+    <header className="sticky top-0 z-50 border-b border-white/10 bg-background/95 backdrop-blur">
+      <div className="container flex h-[4.5rem] items-center justify-between gap-6">
+        <Link to="/" aria-label={`${site.name}, home`}>
+          <Logo />
         </Link>
 
-        {/* Desktop Nav */}
-        <nav className="hidden items-center gap-4 md:flex">
-          {navLinks.map((l) => {
-            const isActive = location.pathname === l.path;
-
-            return (
-              <Link
-                key={l.path}
-                to={l.path}
-                className="group relative text-sm font-medium"
-              >
-                <span
-                  className={`transition-colors ${
-                    isActive
-                      ? "text-primary"
-                      : "text-gray-500 group-hover:text-gray-900"
-                  }`}
-                >
-                  {l.label}
-                </span>
-
-                {/* Underline */}
-                <span
-                  className={`absolute left-0 -bottom-1 h-[2px] bg-primary transition-all duration-300 ${
-                    isActive ? "w-full" : "w-0 group-hover:w-full"
-                  }`}
-                />
-              </Link>
-            );
-          })}
+        <nav aria-label="Main" className="hidden gap-7 lg:flex">
+          {navLinks.map((l) => (
+            <NavLink
+              key={l.path}
+              to={l.path}
+              end={l.path === "/"}
+              className={({ isActive }) =>
+                `border-b-[3px] pb-0.5 pt-1 font-medium transition-colors hover:text-primary ${
+                  isActive ? "border-primary text-primary" : "border-transparent"
+                }`
+              }
+            >
+              {l.label}
+            </NavLink>
+          ))}
         </nav>
 
-        {/* Desktop Actions */}
-        <div className="hidden items-center gap-2 md:flex">
-
-          <Button size="sm" variant="outline" asChild>
-            <a href="tel:+918623900325">
-              <Phone className="mr-1.5 h-4 w-4" />
-              Call Now
-            </a>
-          </Button>
-
-          <Button
-            size="sm"
-            asChild
-            className="bg-green-500 hover:bg-green-600 text-white shadow-sm"
+        <div className="ml-auto hidden items-center gap-5 md:flex lg:ml-0">
+          <a
+            href={telLink}
+            aria-label={`Call ${site.phoneDisplay}`}
+            title={site.phoneDisplay}
+            className="btn btn-ghost !min-h-11 !w-11 !px-0"
           >
-            <a
-              href="https://wa.me/918623900325"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <MessageCircle className="mr-1.5 h-4 w-4" />
-              WhatsApp
-            </a>
-          </Button>
-
+            <Phone className="h-5 w-5" aria-hidden="true" />
+          </a>
+          <WhatsAppButton className="!min-h-11 !px-5">WhatsApp</WhatsAppButton>
         </div>
 
-        {/* Mobile Toggle */}
         <button
-          className="md:hidden p-2"
-          onClick={() => setMobileOpen(!mobileOpen)}
+          type="button"
+          className="-mr-2 p-2.5 lg:hidden"
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          aria-label={open ? "Close menu" : "Open menu"}
+          onClick={() => setOpen(!open)}
         >
-          {mobileOpen ? (
-            <X className="h-5 w-5" />
-          ) : (
-            <Menu className="h-5 w-5" />
-          )}
+          {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
         </button>
-
       </div>
 
-      {/* Mobile Menu */}
-      {mobileOpen && (
-        <div className="md:hidden border-t bg-white px-4 pb-4 animate-in slide-in-from-top-2 duration-200">
-
-          <nav className="flex flex-col gap-2 pt-3">
-            {navLinks.map((l) => {
-              const isActive = location.pathname === l.path;
-
-              return (
-                <Link
-                  key={l.path}
-                  to={l.path}
-                  onClick={() => setMobileOpen(false)}
-                  className={`rounded-md px-3 py-2 text-sm font-medium ${
-                    isActive
-                      ? "bg-gray-100 text-primary"
-                      : "text-gray-600 hover:bg-gray-50"
-                  }`}
-                >
-                  {l.label}
-                </Link>
-              );
-            })}
-          </nav>
-
-          {/* Mobile Actions */}
-          <div className="mt-4 flex gap-2">
-
-            <Button size="sm" variant="outline" className="flex-1" asChild>
-              <a href="tel:+918623900325">
-                <Phone className="mr-1.5 h-4 w-4" />
-                Call
-              </a>
-            </Button>
-
-            <Button
-              size="sm"
-              className="flex-1 bg-green-500 hover:bg-green-600 text-white"
-              asChild
+      {open && (
+        <nav
+          id="mobile-menu"
+          aria-label="Main"
+          className="absolute inset-x-0 top-full border-y bg-card px-6 pb-4 shadow-lg lg:hidden"
+        >
+          {navLinks.map((l) => (
+            <NavLink
+              key={l.path}
+              to={l.path}
+              end={l.path === "/"}
+              onClick={() => setOpen(false)}
+              className={({ isActive }) =>
+                `block border-b py-3.5 text-xl font-semibold last:border-0 ${
+                  isActive ? "text-primary" : ""
+                }`
+              }
             >
-              <a
-                href="https://wa.me/918623900325"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <MessageCircle className="mr-1.5 h-4 w-4" />
-                WhatsApp
-              </a>
-            </Button>
-
-          </div>
-
-        </div>
+              {l.label}
+            </NavLink>
+          ))}
+        </nav>
       )}
     </header>
   );

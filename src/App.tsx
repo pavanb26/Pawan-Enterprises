@@ -4,7 +4,9 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import WhatsAppFab from "@/components/WhatsAppFab";
+import MobileContactBar from "@/components/MobileContactBar";
+import ScrollToTop from "@/components/ScrollToTop";
+import Seo from "@/components/Seo";
 import Index from "./pages/Index";
 import Products from "./pages/Products";
 import ProductDetail from "./pages/ProductDetail";
@@ -19,9 +21,11 @@ const App = () => (
     <TooltipProvider>
       <Toaster />
       <BrowserRouter>
+        <ScrollToTop />
+        <Seo />
         <div className="flex min-h-screen flex-col">
           <Header />
-          <main className="flex-1 pt-16">
+          <main className="flex-1">
             <Routes>
               <Route path="/" element={<Index />} />
               <Route path="/products" element={<Products />} />
@@ -32,7 +36,7 @@ const App = () => (
             </Routes>
           </main>
           <Footer />
-          <WhatsAppFab />
+          <MobileContactBar />
         </div>
       </BrowserRouter>
     </TooltipProvider>

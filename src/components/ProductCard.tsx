@@ -1,59 +1,25 @@
 import { Link } from "react-router-dom";
+import PackPhoto from "@/components/PackPhoto";
+import type { Product } from "@/data/products";
 
-const ProductCard = ({ product }) => (
-  <div className="group flex flex-col h-full bg-white rounded-xl border border-gray-200 overflow-hidden shadow-sm hover:shadow-lg transition duration-300">
-
-    {/* Clickable Area */}
-    <Link to={`/products/${product.id}`} className="flex flex-col flex-1">
-
-      {/* Image */}
-      <div className="relative">
-        <img
-          src={product.image}
-          alt={product.name}
-          className="w-full h-48 object-cover"
-        />
-
-        <span className="absolute top-3 left-3 bg-primary text-white text-xs px-2 py-1 rounded">
-          {product.brand}
-        </span>
-      </div>
-
-      {/* Content */}
-      <div className="flex flex-col flex-1 p-4">
-
-        <h3 className="text-sm font-semibold text-gray-900 text-center">
+const ProductCard = ({ product }: { product: Product }) => (
+  <article className="h-full">
+    <Link
+      to={`/products/${product.id}`}
+      className="panel group flex h-full flex-col overflow-hidden rounded-2xl transition-colors hover:border-primary"
+    >
+      <PackPhoto product={product} className="aspect-square" />
+      <div className="flex flex-1 flex-col p-4 md:p-5">
+        <p className="text-sm text-muted-foreground">{product.brand}</p>
+        <h3 className="mt-1 font-semibold leading-snug tracking-tight md:text-lg">
           {product.name}
         </h3>
-
-        <p className="mt-2 text-xs text-gray-500 text-center line-clamp-2">
-          {product.description}
-        </p>
-
-        <div className="flex-1" />
-
-        {/* View Details */}
-        <span className="mt-4 text-center text-xs text-primary font-medium group-hover:underline">
-          View Details →
-        </span>
-
+        {product.packs.length > 0 && (
+          <p className="mt-auto pt-3 text-sm text-muted-foreground">{product.packs.join(", ")}</p>
+        )}
       </div>
-
     </Link>
-
-    {/* WhatsApp Button (OUTSIDE Link) */}
-    <div className="p-4 pt-0">
-      <a
-        href={`https://wa.me/919876543210?text=Hi, I am interested in ${product.name}`}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="block text-center text-sm bg-green-500 text-white py-2 rounded-md hover:bg-green-600 transition"
-      >
-        WhatsApp
-      </a>
-    </div>
-
-  </div>
+  </article>
 );
 
 export default ProductCard;

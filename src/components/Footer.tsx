@@ -1,108 +1,71 @@
 import { Link } from "react-router-dom";
-import { Phone, Mail, MapPin, MessageCircle } from "lucide-react";
+import Logo from "@/components/Logo";
+import { categories } from "@/data/products";
+import { site, telLink } from "@/data/site";
+
+const link = "hover:text-white hover:underline underline-offset-4";
 
 const Footer = () => (
-  <footer className="bg-navy text-navy-foreground relative overflow-hidden">
-
-    {/* Top Gradient Line */}
-    <div className="h-px w-full bg-gradient-to-r from-transparent via-white/20 to-transparent" />
-
-    <div className="container py-16">
-
-      <div className="grid gap-10 md:grid-cols-3">
-
-        {/* Brand */}
-        <div>
-          <h3 className="font-display text-xl font-bold tracking-wide">
-            Pawan Enterprises
-          </h3>
-
-          <p className="mt-3 text-sm text-navy-foreground/70 leading-relaxed max-w-sm">
-            Your trusted partner for quality construction materials, paints, and tile solutions.
-            We deliver reliability, durability, and expert support for every project.
-          </p>
-
-          {/* Social / Actions */}
-          <div className="mt-6 flex gap-4">
-
-            <a
-              href="https://wa.me/918623900325"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex h-10 w-10 items-center justify-center rounded-full bg-green-500 text-white shadow-md transition hover:scale-110 hover:bg-green-600"
-            >
-              <MessageCircle className="h-5 w-5" />
-            </a>
-
-            <a
-              href="tel:+918623900325"
-              className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-white shadow-md transition hover:scale-110 hover:bg-primary/90"
-            >
-              <Phone className="h-5 w-5" />
-            </a>
-
-          </div>
-        </div>
-
-        {/* Quick Links */}
-        <div>
-          <h4 className="text-sm font-semibold uppercase tracking-wider text-white/80">
-            Quick Links
-          </h4>
-
-          <nav className="mt-4 flex flex-col gap-3 text-sm text-navy-foreground/70">
-            {[
-              { name: "Home", path: "/" },
-              { name: "Products", path: "/products" },
-              { name: "About Us", path: "/about" },
-              { name: "Contact", path: "/contact" },
-            ].map((link) => (
-              <Link
-                key={link.name}
-                to={link.path}
-                className="transition hover:text-white hover:translate-x-1"
-              >
-                {link.name}
+  <footer className="border-t bg-[#080c28] pb-24 md:pb-0">
+    <div className="container grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.5fr_1.2fr_0.8fr_1.6fr]">
+      <div>
+        <Logo />
+        <p className="mt-5 max-w-[30ch] text-muted-foreground">{site.tagline}.</p>
+      </div>
+      <nav aria-label="Products">
+        <p className="font-semibold">Products</p>
+        <ul className="mt-3 space-y-2.5 text-muted-foreground">
+          {categories.map((c) => (
+            <li key={c.slug}>
+              <Link to={`/products?category=${c.slug}`} className={link}>
+                {c.name}
               </Link>
-            ))}
-          </nav>
-        </div>
-
-        {/* Contact Info */}
-        <div>
-          <h4 className="text-sm font-semibold uppercase tracking-wider text-white/80">
-            Contact Info
-          </h4>
-
-          <div className="mt-4 flex flex-col gap-4 text-sm text-navy-foreground/70">
-
-            <div className="flex items-start gap-3">
-              <Phone className="mt-1 h-4 w-4 text-primary" />
-              <span>+91 8623900325</span>
-            </div>
-
-            <div className="flex items-start gap-3">
-              <Mail className="mt-1 h-4 w-4 text-primary" />
-              <span>
-              customercare@pentorapaint.com</span>
-            </div>
-
-            <div className="flex items-start">
-              <MapPin className="mt-1 h-4 w- text-primary" />
-              <span>Shirol Janapur Road, Janapur, Udgir, Maharashtra, India
-              </span>
-            </div>
-
-          </div>
-        </div>
-
-      </div>
-
-      {/* Bottom */}
-      <div className="mt-12 border-t border-white/10 pt-6 text-center text-xs text-navy-foreground/50">
-        © {new Date().getFullYear()} Pentora Paints. All rights reserved.
-      </div>
-
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <nav aria-label="Company">
+        <p className="font-semibold">Company</p>
+        <ul className="mt-3 space-y-2.5 text-muted-foreground">
+          <li>
+            <Link to="/about" className={link}>
+              About
+            </Link>
+          </li>
+          <li>
+            <Link to="/contact" className={link}>
+              Contact
+            </Link>
+          </li>
+        </ul>
+      </nav>
+      <address className="not-italic">
+        <p className="font-semibold">Reach us</p>
+        <ul className="mt-3 space-y-2.5 text-muted-foreground">
+          <li>
+            <a href={telLink} className={link}>
+              {site.phoneDisplay}
+            </a>
+          </li>
+          <li>
+            <a href={`tel:${site.phone2}`} className={link}>
+              {site.phone2Display}
+            </a>
+          </li>
+          <li>
+            <a href={`mailto:${site.email}`} className={`${link} break-words`}>
+              {site.email}
+            </a>
+          </li>
+          <li>{site.address}</li>
+          <li>{site.hours}</li>
+        </ul>
+      </address>
+    </div>
+    <div className="container">
+      <p className="border-t py-5 text-sm text-muted-foreground">
+        © {new Date().getFullYear()} {site.name}. Product names and logos belong to their brands.
+      </p>
     </div>
   </footer>
 );
